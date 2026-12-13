@@ -1,0 +1,47 @@
+name: bigpumpkins
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pumpkins
+      POSTGRES_USER: pumpkins
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and configure passwords}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pumpkins -d pumpkins"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  import:
+    image: bigpumpkins-app:local
+    build: .
+    environment: &db-env
+      PGHOST: db
+      PGDATABASE: pumpkins
+      PGUSER: pumpkins
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./data:/data:ro
+    command: ["python", "-m", "pumpkin_app.import_data", "/data/bigpumpkins_2013_2025.csv", "/data/pumpkinfanatic_sample.csv"]
+  web:
+    image: bigpumpkins-app:local
+    environment:
+      <<: *db-env
+      APP_USER: ${APP_USER:-pumpkin}
+      APP_PASSWORD: ${APP_PASSWORD:?Copy .env.example to .env and configure passwords}
+    depends_on:
+      import:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  db-data:

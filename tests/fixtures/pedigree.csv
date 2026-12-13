@@ -1,0 +1,16 @@
+source,source_url,name,name_inferred,year,weight_lbs,weight_kg,grower,city,state,country,weighoff_site,mother,father,ott,estimated_weight_lbs,pct_chart,status,color
+fixture,,800 Level 2019,0,2019,800,,"Level, Ada",,,Canada,,,,350,,0,,Orange
+fixture,,900 Root 2019,0,2019,900,,"Root, Bob",,,Canada,,,,,,0,,Orange
+fixture,,1000 Alder 2020,0,2020,1000,,"Alder, Chris",,,Canada,,800 Level 2019,900 Root 2019,,,0,,Orange
+fixture,,1050 Birch 2020,0,2020,1050,,"Birch, Dana",,,Canada,,900 Root 2019,Open,,,0,,Orange
+fixture,,1150 Cedar 2021,0,2021,1150,,"Cedar, Eva",,,Canada,,1000 Alder 2020,1050 Birch 2020,410,,2,,Orange
+fixture,,1200 Spruce 2021,0,2021,1200,,"Spruce, Fir",,,Canada,,1000 Alder 2020,Self,,,0,,Orange
+fixture,,1250 Elm 2022,0,2022,1250,,"Elm, Gab",,,Canada,,1150 Cedar 2021,1200 Spruce 2021,,,0,,Orange
+fixture,,1300 Fir 2022,0,2022,1300,,"Fir, Han",,,Canada,,1200 Spruce 2021,Unknown,,,0,,Orange
+fixture,,1400 Ginkgo 2023,0,2023,1400,,"Ginkgo, Ina",,,Canada,,1250 Elm 2022,1300 Fir 2022,,,0,,Orange
+fixture,,1500 Hawthorn 2023,0,2023,1500,,"Hawthorn, Jan",,,Canada,,1250 Elm 2022,1300 Fir 2022,,,0,,Orange
+fixture,,1700 Maple 2024,0,2024,1700,,"Maple, Ken",,,Canada,,1400 Ginkgo 2023,1500 Hawthorn 2023,450,,5,,Orange
+fixture,,1800 Plum 2024,0,2024,1800,,"Plum, Lea",,,Canada,,1400 Ginkgo 2023,1500 Hawthorn 2023,,,0,,Orange
+fixture,,2000 Orange 2025,0,2025,2000,,"Orange, Mia",,,Canada,,1700 Maple 2024,1800 Plum 2024,,,0,,Orange
+fixture,,2200 Pear 2025,0,2025,2200,,"Pear, Net",,,Canada,,1700 Maple 2024,1800 Plum 2024,,,0,,Orange
+fixture,,2400 Apple 2025,0,2025,2400,,"Apple, Oli",,,Canada,,1700 Maple 2024,1800 Plum 2024,,,0,,Orange

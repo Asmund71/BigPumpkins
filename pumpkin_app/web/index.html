@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19372a">
+  <title>Гигантская тыква</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#forecast">Гигантская <br>тыква<span>.</span></a>
+      <nav aria-label="Разделы проекта">
+        <a href="#forecast" aria-current="page">Прогноз скрещивания</a>
+        <a href="#partners">Подбор партнёра</a>
+        <a href="#pedigree">Родословная</a>
+        <a href="#rankings">Рейтинг</a>
+      </nav>
+      <div class="dataset">
+        <span>Исторические данные</span>
+        <strong id="dataset-count">—</strong>
+        <span id="dataset-years">GPC · PumpkinFanatic</span>
+      </div>
+    </aside>
+    <main>
+      <section id="forecast" aria-labelledby="forecast-title">
+        <header class="page-header">
+          <h1 id="forecast-title">Прогноз скрещивания</h1>
+          <p>Оцените вероятность того, что потомок выбранной пары превысит нужный вес.</p>
+        </header>
+        <div class="forecast-grid">
+          <form id="forecast-form" class="card">
+            <div class="card-heading"><h2>Пара для скрещивания</h2><button class="text-button" type="button" id="sample">Заполнить пример</button></div>
+            <div class="picker" id="mother-picker"></div>
+            <div class="picker" id="father-picker"></div>
+            <div class="field">
+              <label for="forecast-threshold">Целевой вес</label>
+              <div class="number-field"><input type="number" id="forecast-threshold" min="0.01" max="10000" step="any" value="1000" required><span>кг</span></div>
+              <small id="forecast-lbs">≈ 2 204,6 фунта</small>
+            </div>
+            <details class="grower"><summary>Указать выращивателя</summary><div class="picker" id="grower-picker"></div></details>
+            <button type="submit" class="primary">Рассчитать прогноз</button>
+            <p class="feedback" aria-live="polite"></p>
+          </form>
+          <article class="card result-card" id="forecast-result" aria-live="polite">
+            <h2>Результат прогноза</h2>
+            <div class="empty-result"><span>— %</span><p>Здесь появятся вероятность превышения порога, ожидаемый вес и история пары.</p></div>
+          </article>
+        </div>
+        <article class="card explanation" id="explanation" hidden></article>
+      </section>
+      <section id="partners" aria-labelledby="partners-title" hidden>
+        <header class="page-header"><h1 id="partners-title">Подбор партнёра</h1><p>Сравните кандидатов по прогнозу и истории совместного потомства.</p></header>
+        <form id="partners-form" class="card controls">
+          <div class="picker" id="partners-picker"></div>
+          <div class="field"><label for="partner-role">Роль выбранной тыквы</label><select id="partner-role"><option value="mother">Материнский плод</option><option value="father">Плод-опылитель</option></select></div>
+          <div class="field"><label for="partners-threshold">Целевой вес, кг</label><input id="partners-threshold" type="number" min="0.01" max="10000" step="any" value="1000" required></div>
+          <div class="field"><label for="partner-limit">Кандидатов</label><input id="partner-limit" type="number" min="1" max="50" value="10" required></div>
+          <button type="submit" class="primary">Подобрать</button>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+        <article class="card section-result" id="partners-result" aria-live="polite" hidden></article>
+      </section>
+      <section id="pedigree" aria-labelledby="pedigree-title" hidden>
+        <header class="page-header"><h1 id="pedigree-title">Родословная</h1><p>Раскройте ветви, чтобы посмотреть предков и данные об их взвешиваниях.</p></header>
+        <form id="tree-form" class="card controls">
+          <div class="picker" id="tree-picker"></div>
+          <div class="field"><label for="tree-depth">Поколений</label><select id="tree-depth"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
+          <button type="submit" class="primary">Построить дерево</button>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+        <article class="card section-result" id="tree-result" aria-live="polite" hidden></article>
+      </section>
+      <section id="rankings" aria-labelledby="rankings-title" hidden>
+        <header class="page-header"><h1 id="rankings-title">Рейтинг семян и линий</h1><p>Места распределены по среднему весу связанных потомков.</p></header>
+        <form id="rankings-form" class="card controls">
+          <div class="field"><label for="ranking-kind">Рейтинг</label><select id="ranking-kind"><option value="seeds">Семена</option><option value="lines">Линии скрещивания</option></select></div>
+          <div class="field"><label for="ranking-minimum">Минимум потомков</label><input type="number" id="ranking-minimum" min="1" max="1000" value="3" required></div>
+          <button type="submit" class="primary">Показать рейтинг</button>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+        <article class="card section-result" id="rankings-result" aria-live="polite" hidden></article>
+      </section>
+    </main>
+  </div>
+  <dialog id="login" aria-labelledby="login-title">
+    <form id="login-form" class="login-form">
+      <h2 id="login-title">Вход в проект</h2>
+      <label for="login-name">Имя пользователя</label>
+      <input id="login-name" name="username" autocomplete="username" required>
+      <label for="login-password">Пароль</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit">Войти</button>
+      <p class="feedback" aria-live="polite"></p>
+    </form>
+  </dialog>
+</body>
+</html>

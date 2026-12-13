@@ -22,6 +22,15 @@ def forecast(model_path, mother_name, father_name, year, threshold_kg,
     mother_weight = float(mother.weight_lbs)
     father_weight = (mother_weight if father.kind == "self" else
                      float(father.weight_lbs) if father.weight_lbs is not None else None)
+    return {
+        "mother": mother.raw, "father": father.raw,
+        **forecast_from_weights(model, mother_weight, father_weight, year, threshold_kg,
+                                grower_prior_mean_lbs, grower_prior_count),
+    }
+
+
+def forecast_from_weights(model, mother_weight, father_weight, year, threshold_kg,
+                          grower_prior_mean_lbs=None, grower_prior_count=0):
     features = make_features(year, mother_weight, father_weight,
                              grower_prior_mean_lbs, grower_prior_count,
                              model["global_mean_latest_lbs"])
@@ -34,7 +43,7 @@ def forecast(model_path, mother_name, father_name, year, threshold_kg,
     probability = (sigmoid(calibration["intercept"] + calibration["slope"] * logit(raw_probability))
                    if calibrated else raw_probability)
     return {
-        "mother": mother.raw, "father": father.raw, "year": year,
+        "year": year,
         "predicted_weight_kg": round(predicted_lbs / LB_PER_KG, 1),
         "prediction_interval_90_kg": [round(max(0, predicted_lbs - 1.645 * residual_sd) / LB_PER_KG, 1),
                                       round((predicted_lbs + 1.645 * residual_sd) / LB_PER_KG, 1)],
